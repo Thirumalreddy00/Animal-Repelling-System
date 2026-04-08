@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Animal Repelling System</title>
+
+    <style>
+        :root {
+            --bg: #07111f;
+            --bg2: #0b1730;
+            --card: rgba(18, 30, 56, 0.94);
+            --card-2: rgba(28, 43, 74, 0.88);
+            --text: #f8fafc;
+            --muted: #9fb0cc;
+            --primary: #22c55e;
+            --primary-dark: #15803d;
+            --blue: #3b82f6;
+            --danger: #ef4444;
+            --border: rgba(255,255,255,0.10);
+            --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at top left, rgba(59,130,246,0.20), transparent 24%),
+                radial-gradient(circle at bottom right, rgba(34,197,94,0.12), transparent 20%),
+                linear-gradient(180deg, #040b16 0%, #081122 35%, #091426 100%);
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+        }
+
+        .login-wrap {
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: linear-gradient(180deg, rgba(17,29,55,0.98), rgba(14,25,48,0.96));
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            padding: 34px 30px;
+            backdrop-filter: blur(8px);
+        }
+
+        .logo {
+            width: 78px;
+            height: 78px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #1d4ed8, #22c55e);
+            display: grid;
+            place-items: center;
+            font-size: 34px;
+            color: white;
+            margin: 0 auto 18px;
+            box-shadow: 0 12px 24px rgba(34, 197, 94, 0.20);
+        }
+
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 34px;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            margin: 10px 0 26px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #dbe7ff;
+            font-size: 14px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .field input::placeholder {
+            color: #8ea1bf;
+        }
+
+        .field input:focus {
+            border-color: rgba(34,197,94,0.55);
+            box-shadow: 0 0 0 4px rgba(34,197,94,0.10);
+        }
+
+        .btn {
+            width: 100%;
+            border: none;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #16a34a, #166534);
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .divider {
+            margin: 16px 0 14px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 36%;
+            height: 1px;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .google-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 16px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.06);
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .google-btn:hover {
+            transform: translateY(-1px);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .google-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: white;
+            display: grid;
+            place-items: center;
+            color: #111827;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .error {
+            background: rgba(239,68,68,0.12);
+            color: #fecaca;
+            border: 1px solid rgba(239,68,68,0.25);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .bottom-link {
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .bottom-link a {
+            color: #7dd3fc;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            .login-card {
+                padding: 28px 20px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-wrap">
+        <div class="login-card">
+            <div class="logo">🛡️</div>
+
+            <h1>Admin Login</h1>
+            <p class="subtitle">Sign in to access the AI Based Animal Repelling System dashboard</p>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="field">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <button type="submit" class="btn">Login</button>
+            </form>
+
+            <div class="divider">OR</div>
+
+            <a href="{{ url_for('google_login') }}" class="google-btn">
+                <span class="google-icon">G</span>
+                <span>Login with Google</span>
+            </a>
+
+            <div class="bottom-link">
+                <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
+            </div>
+
+            <div class="bottom-link">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Create Account</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

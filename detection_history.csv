@@ -1,0 +1,12 @@
+Animal,Confidence,Action,Date,Time,Screenshot
+dog,0.66,Ultrasonic Sound,27-03-2026,06:06:19 PM,dog_27-03-2026_06-06-19_PM.jpg
+dog,0.92,Ultrasonic Sound,27-03-2026,06:06:21 PM,dog_27-03-2026_06-06-21_PM.jpg
+cow,0.78,Flash Light,28-03-2026,03:23:44 PM,cow_28-03-2026_03-23-44_PM.jpg
+cow,0.91,Flash Light,28-03-2026,03:23:47 PM,cow_28-03-2026_03-23-47_PM.jpg
+bear,0.68,Strong Alarm,28-03-2026,03:32:31 PM,bear_28-03-2026_03-32-31_PM.jpg
+bear,0.78,Strong Alarm,28-03-2026,03:32:36 PM,bear_28-03-2026_03-32-36_PM.jpg
+horse,0.72,Buzzer + Light,28-03-2026,03:44:27 PM,horse_28-03-2026_03-44-27_PM.jpg
+horse,0.63,Buzzer + Light,28-03-2026,03:44:56 PM,horse_28-03-2026_03-44-56_PM.jpg
+elephant,0.64,Water Spray + Siren,28-03-2026,03:46:59 PM,elephant_28-03-2026_03-46-59_PM.jpg
+cow,0.75,Flash Light,28-03-2026,04:00:23 PM,cow_28-03-2026_04-00-23_PM.jpg
+cow,0.66,Flash Light,28-03-2026,04:17:08 PM,cow_28-03-2026_04-17-08_PM.jpg
