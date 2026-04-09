@@ -6,9 +6,13 @@ from dotenv import load_dotenv
 import os
 import cv2
 import time
-import winsound
 import threading
 from datetime import datetime
+
+try:
+    import winsound
+except ImportError:
+    winsound = None
 
 load_dotenv()
 app = Flask(__name__)
@@ -199,7 +203,10 @@ def generate_frames():
 
                 current_time = time.time()
                 if current_time - last_alert_time > alert_gap_seconds:
-                    winsound.Beep(1000, 500)
+                    if winsound:
+                        winsound.Beep(1000, 500)
+                    else:
+                        print("Alert: Animal detected")
                     last_alert_time = current_time
 
                 save_detection(label, conf, action, frame)
